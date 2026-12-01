@@ -39,7 +39,9 @@ The main objective is to develop a containerized, command-line Student Informati
 
 ## Weekly Progress Reports
 
-Weekly progress reports will be maintained on separate Wiki pages.
+- [Week 1 - Progress Report](Week-1---Progress-Report)
+- Week 2 - Progress Report (Planned)
+- Week 3 - Progress Report (Planned)
 
 ## Current Project Status
 
