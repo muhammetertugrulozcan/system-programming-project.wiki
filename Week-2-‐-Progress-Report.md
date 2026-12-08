@@ -2,34 +2,32 @@
 
 **Reporting Period:** December 2–8, 2026
 **Check-in Date:** December 9, 2026
-**Status:** In Progress
+**Status:** Completed
 
 ## December 4 - PostgreSQL Infrastructure
 
 ### Completed Tasks
 
-- Created four Week 2 GitHub issues.
+- Created four Week 2 GitHub issues (#6, #7, #8, #9).
 - Created `feature/postgresql-setup` branch.
-- Added environment configuration template.
+- Added environment configuration template (`.env.example`).
 - Protected local environment configuration using `.gitignore`.
-- Configured private Docker bridge network.
-- Configured persistent named volume.
-- Started PostgreSQL container successfully.
+- Configured private Docker bridge network (`sis-network`).
+- Configured persistent named volume (`sis-db-data`).
+- Started PostgreSQL container (`sis-postgres`) successfully.
 - Implemented database readiness checks using `pg_isready`.
-- Automated PostgreSQL startup using Bash.
-- Verified repeated startup execution.
-- Tested container and network recreation.
+- Automated PostgreSQL startup using Bash (`scripts/start.sh`).
+- Verified repeated startup execution and container/network recreation.
 - Passed ShellCheck validation.
-- Updated README documentation.
+- Updated `README.md` documentation.
 
 ### GitHub Activity
 
 - Meaningful commits: 3
-- Pull requests: 1
+- Pull requests: 1 (#10)
 - Self-review comments: 1
 - New issues: 4
 - Closed issues: 1 (#6)
-- Merged pull request: #10
 
 ## December 6 - C++ Application Docker Image & Connectivity
 
@@ -45,14 +43,43 @@
 
 ### GitHub Activity
 
-- Meaningful commits: 3 (Week 2 total: 6)
-- Pull requests: 1 (Week 2 total: 2)
-- Closed issues: 1 (#7) (Week 2 total: 2)
-- Merged pull request: #11
+- Meaningful commits: 3
+- Pull requests: 1 (#11)
+- Closed issues: 1 (#7)
 
-## Remaining Tasks
+## December 8 - Bash Orchestration, Data Persistence & Docker Hub Publication
 
-- Complete Bash orchestration scripts (`stop.sh`, `status.sh`, `reset.sh`, and `start.sh` application integration) and error cleanup (Issue #8).
-- Fresh volume initialization and data persistence testing.
-- Docker Hub image publication (Issue #9).
-- Final infrastructure validation (Issue #9).
+### Completed Tasks
+
+- Created `feature/bash-orchestration` branch from `develop` for Issue #8.
+- Updated `scripts/start.sh` with C++ image/container orchestration, error trap handling, and idempotent checks.
+- Implemented idempotent `scripts/stop.sh` and `scripts/status.sh` scripts.
+- Verified `shellcheck` (exit code 0), repeated execution of `start.sh` and `stop.sh`, and clean container/network recreation with volume preservation.
+- Updated `README.md` with Bash orchestration usage and validation results, completed self-review, merged PR #12 into `develop`, and closed Issue #8.
+- Created `feature/dockerhub-release` branch from `develop` for Issue #9.
+- Verified named volume (`sis-db-data`) data persistence across PostgreSQL container removal and recreation.
+- Published initial public Docker Hub image: https://hub.docker.com/r/muhammetertugrulozcan1/sis-project-app (`v0.1`, `latest`).
+- Updated `.env.example` and `README.md` with the public Docker Hub link and validation results, completed self-review, merged PR #13 into `develop`, and closed Issue #9.
+
+### GitHub Activity
+
+- Meaningful commits: 5
+- Pull requests: 2 (#12, #13)
+- Self-review comments: 2
+- Closed issues: 2 (#8, #9)
+
+## Week 2 Summary
+
+- Total meaningful commits: 11 (Target: 8+)
+- Total merged pull requests: 4 (#10, #11, #12, #13) (Target: 4+)
+- Total self-review comments: 3 (Target: 2+)
+- Week 2 issues closed: 4 / 4 (#6, #7, #8, #9)
+- Docker Compose usage: None (pure Docker CLI + Bash)
+
+## Next Week Focus (Week 3: December 9–18)
+
+- Implement full C++ CLI CRUD operations (`student.cpp`, `database.cpp`, `logger.cpp`), transactions (commit/rollback), and input validation.
+- Add unit and integration tests (`tests/`).
+- Implement `reset.sh` and `push.sh` scripts with ShellCheck validation.
+- Configure GitHub Actions CI (`.github/workflows/ci.yml`).
+- Complete documentation (`README.md`, `INSTALL.md`, `MANUAL.md`), publish final Docker Hub image, tag `v1.0`, and prepare Blackboard submission.
