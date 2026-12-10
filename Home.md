@@ -34,21 +34,22 @@ The main objective is to develop a containerized, command-line Student Informati
 | Week | Focus | Status |
 |---|---|---|
 | Week 1 | Project setup and initial infrastructure | Completed |
-| Week 2 | Docker and Bash orchestration | Planned |
-| Week 3 | C++ development, testing and documentation | Planned |
+| Week 2 | Docker and Bash orchestration | Completed |
+| Week 3 | C++ development, testing and documentation | In Progress |
 
 ## Weekly Progress Reports
 
 - [Week 1 - Progress Report](Week-1---Progress-Report)
-- Week 2 - Progress Report (Planned)
-- Week 3 - Progress Report (Planned)
+- [Week 2 - Progress Report](https://github.com/muhammetertugrulozcan/system-programming-project/wiki/Week-2-%E2%80%90-Progress-Report)
+- [[Week 3 - Progress Report]]
 
 ## Current Project Status
 
-The development environment, repository structure, initial Dockerfile, and Bash script skeletons have been prepared. Both Bash script skeletons passed ShellCheck.
+Weeks 1 and 2 have been completed, including PostgreSQL containerization, private Docker networking, persistent volume management, idempotent Bash orchestration scripts, ShellCheck validation, and initial public Docker Hub image publication.
 
-Docker image build testing, full container orchestration, and application development are planned for the upcoming stages.
+Week 3 is currently in progress: the PostgreSQL `students` schema and C++ database/logger layer have been implemented and merged into `develop` (PR #24). Interactive CLI CRUD operations, automated C++ tests, CI/CD, and final release documentation are planned next.
 
-## Repository
+## Repository and Docker Hub
 
-[Student Information System Repository](https://github.com/muhammetertugrulozcan/system-programming-project)
+- [Student Information System GitHub Repository](https://github.com/muhammetertugrulozcan/system-programming-project)
+- [Docker Hub Public Image](https://hub.docker.com/r/muhammetertugrulozcan1/sis-project-app)
