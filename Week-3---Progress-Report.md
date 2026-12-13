@@ -132,23 +132,90 @@ Unit testing completed successfully with all 53 individual checks passing.
 
 Issue #16 remains in progress until PostgreSQL integration testing is completed.
 
+## December 13 - PostgreSQL Integration & Logger Testing
+
+### Completed Tasks
+
+- Created the `feature/integration-tests` branch from `develop` for Issue #16.
+- Created an isolated PostgreSQL test container and Docker network.
+- Implemented `tests/test_database.cpp` with 44 integration checks covering CRUD operations, database constraints, parameterized queries, transaction rollback, and error handling.
+- Implemented `tests/test_logger.cpp` with 8 checks covering log levels, timestamps, file creation, append behavior, and console-only logging.
+- Updated `CMakeLists.txt` to integrate database and logger tests with CTest.
+- Updated `Dockerfile` to support optional `BUILD_TESTING` and `ENABLE_INTEGRATION_TESTS` arguments.
+- Successfully executed all 105 automated checks inside Docker.
+- Verified normal application image compilation and PostgreSQL connectivity using `--check`.
+- Removed temporary test infrastructure without affecting the original PostgreSQL environment.
+- Completed Git diff checks, created three meaningful commits, completed self-review, and merged PR #27 into `develop`.
+- Verified that the local `develop` branch is synchronized with `origin/develop` and that the working tree is clean.
+
+### Test Results
+
+| Test Category | Passed | Failed |
+|---|---|---|
+| Student validation | 53 | 0 |
+| PostgreSQL integration | 44 | 0 |
+| Logger | 8 | 0 |
+| Total (Docker) | 105 | 0 |
+
+- Local unit test checks: 61/61 passed.
+- Docker CTest execution: 3/3 suites passed.
+- Docker test success rate: 100%.
+- Docker test execution time: 0.08 seconds.
+- Normal application build and connectivity: PASSED.
+
+### Technical Investigation
+
+A double-free error occurred during native integration test shutdown on Ubuntu 26.04 with libpqxx 7.10.0.
+
+The issue was investigated using GDB, AddressSanitizer, and an independent minimal libpqxx program. The error was reproduced independently of the project code.
+
+All tests completed successfully inside the Ubuntu 24.04 Docker environment with libpqxx 7.8.1. Native integration testing remains affected by this issue, and the exact underlying cause has not been established.
+
+### GitHub Activity
+
+- Issue: #16 (In Progress)
+- Pull Request: #27 (Merged)
+- Feature branch: `feature/integration-tests`
+- Meaningful commits: 3 (Week 3 total: 12)
+- Pull requests: 1 (Week 3 total: 4)
+- Self-review comments: 1 (Week 3 total: 4; Project total: 7)
+- Closed issues: 0 (Week 3 total: 2/5)
+
+### Commit History
+
+| Commit | Description |
+|---|---|
+| `aa6df18` | test: add PostgreSQL CRUD and transaction rollback integration tests |
+| `7ecfa62` | test: add logger unit tests for levels timestamps and file output |
+| `d1db090` | build: integrate database and logger tests with CTest and Docker |
+| `6b25aab` | Merge pull request #27 |
+
+### Status
+
+Unit and integration test implementation is complete, with all 105 checks passing inside Docker.
+
+Issue #16 remains in progress due to the documented native libpqxx shutdown issue.
+
 ## Week 3 - Cumulative Progress
 
 | Metric | Current Total |
 |---|---|
-| Meaningful commits | 9 |
-| Pull requests | 3 |
-| Merged pull requests | 3 |
-| Self-review comments | 3 |
+| Meaningful commits | 12 |
+| Pull requests | 4 |
+| Merged pull requests | 4 |
+| Self-review comments | 4 |
 | New issues | 5 |
 | Closed issues | 2 |
 | Remaining open issues | 3 |
-| Unit test checks | 53 |
+| Unit test checks | 61 |
+| Integration test checks | 44 |
+| Total automated checks | 105 |
 | Unit test success rate | 100% |
+| Docker test success rate | 100% |
 
 ## Remaining Tasks
 
-- Complete PostgreSQL integration tests, including CRUD operations, transaction handling, and error handling (Issue #16).
+- Resolve the native libpqxx integration testing issue and complete Issue #16.
 - Implement `scripts/reset.sh`, `scripts/push.sh`, and GitHub Actions CI pipeline (Issue #17).
 - Complete final project documentation, including installation guide, user manual, and final README (Issue #18).
 - Publish the final `v1.0` Docker Hub image (Issue #18).
@@ -161,15 +228,19 @@ Issue #16 remains in progress until PostgreSQL integration testing is completed.
 | December 10 | Database schema, C++ database and logger layer | Completed |
 | December 12 | C++ CLI CRUD operations and input validation | Completed |
 | December 12 | C++ unit testing | Completed |
-| December 13 | PostgreSQL integration testing | Planned |
+| December 13 | PostgreSQL integration and logger testing | Implemented; Docker validation passed |
 | December 14 | Reset and push Bash scripts | Planned |
 | December 15 | GitHub Actions CI/CD pipeline | Planned |
 | December 16 | Final project documentation | Planned |
-| December 17 | Docker Hub v1.0 and final release | Planned |
-| December 18 | Final verification and project submission | Planned |
+| December 17 | Docker Hub v1.0, final release and project submission | Planned |
+| December 18 | Official submission deadline | Deadline |
 
 ## Overall Status
 
-The database infrastructure, C++ database and logger layer, interactive CLI CRUD operations, student input validation, and unit testing have been completed successfully.
+The database infrastructure, C++ database and logger layer, interactive CLI CRUD operations, student input validation, and automated test implementation have been completed successfully.
 
-The project remains in progress, with integration testing, remaining Bash automation scripts, CI/CD configuration, final documentation, and release preparation scheduled before the submission deadline.
+All 105 automated checks pass inside Docker. Native integration testing remains affected by the documented libpqxx shutdown issue.
+
+The project remains in progress, with remaining Bash automation scripts, CI/CD configuration, final documentation, and release preparation scheduled before the submission deadline.
+
+The target project submission date is December 17, 2026.
